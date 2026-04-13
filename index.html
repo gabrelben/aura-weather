@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aura Weather</title>
+    <link rel="icon" type="image/png" href="src/Captura_de_tela_2026-04-13_162918-removebg-preview.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="theme-default">
+    <header class="site-brand" aria-label="Marca do projeto">
+      <img
+        class="site-brand-logo"
+        src="src/Captura_de_tela_2026-04-13_162918-removebg-preview.png"
+        alt="Logo do Aura Weather"
+      />
+      <p class="site-brand-name">Aura Weather</p>
+    </header>
+
+    <main class="app-shell">
+      <section class="weather-card" aria-live="polite">
+        <header class="card-header">
+          <div>
+            <p class="eyebrow">Aura Weather</p>
+            <h1>Previsão em tempo real</h1>
+          </div>
+          <button id="geoBtn" class="geo-btn" type="button" title="Usar minha localização">
+            Usar minha localização
+          </button>
+        </header>
+
+        <form id="searchForm" class="search-form" autocomplete="off">
+          <label for="cityInput" class="sr-only">Nome da cidade</label>
+          <div class="search-input-wrap">
+            <span class="search-input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img" focusable="false">
+                <path
+                  d="M12 2.8c-4.14 0-7.5 3.36-7.5 7.5 0 5.48 7.5 10.9 7.5 10.9s7.5-5.42 7.5-10.9c0-4.14-3.36-7.5-7.5-7.5zm0 10.15a2.65 2.65 0 1 1 0-5.3 2.65 2.65 0 0 1 0 5.3z"
+                ></path>
+              </svg>
+            </span>
+            <input
+              id="cityInput"
+              name="city"
+              list="citySuggestions"
+              type="text"
+              placeholder="Digite a cidade (ex: São Paulo)"
+              required
+            />
+          </div>
+          <button type="submit">Buscar</button>
+        </form>
+        <datalist id="citySuggestions"></datalist>
+
+        <section class="recent-searches" aria-label="Ultimas localizacoes pesquisadas">
+          <div class="recent-searches-head">
+            <p class="recent-searches-title">Ultimas localizacoes</p>
+            <button id="clearHistoryBtn" class="history-clear-btn" type="button">Limpar</button>
+          </div>
+          <p id="historyEmpty" class="recent-searches-empty">Nenhuma localizacao pesquisada ainda.</p>
+          <ul id="historyList" class="recent-searches-list" aria-live="polite"></ul>
+        </section>
+
+        <section class="favorites" aria-label="Cidades favoritas">
+          <p class="favorites-title">Favoritos</p>
+          <p id="favoritesEmpty" class="favorites-empty">Adicione cidades favoritas para acesso rapido.</p>
+          <ul id="favoritesList" class="favorites-list" aria-live="polite"></ul>
+        </section>
+
+        <p id="errorMessage" class="error-message" role="alert"></p>
+
+        <div id="loading" class="loading hidden" aria-hidden="true">
+          <span class="spinner"></span>
+          <span>Buscando dados do clima...</span>
+        </div>
+
+        <section id="emptyState" class="empty-state" aria-label="Estado inicial">
+          <p class="empty-state-title">Descubra o clima da sua proxima parada</p>
+          <p class="empty-state-text">Busque uma cidade para ver previsao em tempo real, alertas e detalhes completos.</p>
+        </section>
+
+        <p id="rainAlert" class="rain-alert hidden" role="status"></p>
+
+        <section id="currentWeather" class="current-weather hidden" aria-label="Clima atual">
+          <div class="city-row">
+            <div>
+              <h2 id="cityName">--</h2>
+              <p id="weatherDescription">--</p>
+              <p id="localTime" class="local-time">--</p>
+            </div>
+            <button id="favoriteBtn" class="favorite-btn" type="button" aria-pressed="false" title="Adicionar aos favoritos">
+              ☆
+            </button>
+          </div>
+          <div class="temp-row">
+            <img id="weatherIcon" src="" alt="Ícone do clima" />
+            <p id="temperature">--°C</p>
+          </div>
+          <div class="weather-meta" aria-label="Detalhes do clima">
+            <article class="weather-meta-item">
+              <p class="meta-label">Sensacao</p>
+              <p id="feelsLikeValue" class="meta-value">--</p>
+            </article>
+            <article class="weather-meta-item">
+              <p class="meta-label">Umidade</p>
+              <p id="humidityValue" class="meta-value">--</p>
+            </article>
+            <article class="weather-meta-item">
+              <p class="meta-label">Vento</p>
+              <p id="windValue" class="meta-value">--</p>
+            </article>
+            <article class="weather-meta-item">
+              <p class="meta-label">Chuva (3h)</p>
+              <p id="rainChanceValue" class="meta-value">--</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="forecast-wrap hidden" id="forecastSection" aria-label="Previsão para próximos dias">
+          <h3>Próximos dias</h3>
+          <div id="forecastList" class="forecast-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
